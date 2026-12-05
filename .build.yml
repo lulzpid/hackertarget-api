@@ -15,9 +15,11 @@ tasks:
       curl -fsSL "https://github.com/aubepkg/aube/releases/download/${ver}/aube-${ver}-x86_64-unknown-linux-gnu.tar.gz" | tar xz -C ~/.local/bin
       aube --version
   - install: |
+      cd hackertarget-api
       mise trust
       mise install
       aube install
   - ci: |
+      cd hackertarget-api
       mise run ci
   # Publishing is manual for now; the registry token is not wired to this build.
