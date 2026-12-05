@@ -9,10 +9,15 @@ tasks:
   - mise: |
       curl -fsSL https://mise.run | sh
       echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.buildenv
+  - aube: |
+      mkdir -p ~/.local/bin
+      ver=$(curl -fsSL https://api.github.com/repos/aubepkg/aube/releases/latest | grep '"tag_name"' | head -1 | cut -d'"' -f4)
+      curl -fsSL "https://github.com/aubepkg/aube/releases/download/${ver}/aube-${ver}-x86_64-unknown-linux-gnu.tar.gz" | tar xz -C ~/.local/bin
+      aube --version
   - install: |
       mise trust
       mise install
-      mise exec -- aube install
+      aube install
   - ci: |
       mise run ci
   # Publishing is manual for now; the registry token is not wired to this build.

@@ -1,7 +1,7 @@
 # Tasks mirror the checks a release runs. `mise run ci` does all of them.
+# node comes from mise; aube is provided globally (and installed directly in CI).
 [tools]
 node = "24"
-aube = "latest"
 
 [tasks.typecheck]
 run = "aubr typecheck"
