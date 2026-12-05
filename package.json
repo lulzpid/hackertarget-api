@@ -1,0 +1,99 @@
+{
+  "name": "@nicoandmee/hackertarget-api",
+  "version": "2.0.0",
+  "description": "Typed client and CLI for the HackerTarget IP tools API (api.hackertarget.com): DNS, host search, reverse IP, ASN, GeoIP, nmap and more.",
+  "keywords": [
+    "hackertarget",
+    "osint",
+    "recon",
+    "dns",
+    "reverse-ip",
+    "asn",
+    "geoip",
+    "nmap",
+    "cli",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Nico Kokonas <nico@nicomee.com>",
+  "homepage": "https://git.sr.ht/~nicoandmee/hackertarget-api",
+  "repository": {
+    "type": "git",
+    "url": "git+https://git.sr.ht/~nicoandmee/hackertarget-api"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "bin": {
+    "htarget-api": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "clean": "del-cli dist",
+    "coverage": "vitest run --coverage",
+    "format": "prettier --write . && xo --fix",
+    "format:check": "prettier --check . && xo",
+    "knip": "knip",
+    "lint": "xo",
+    "prepublishOnly": "aubr typecheck && aubr test && aubr build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@vitest/coverage-v8": "^4.1.10",
+    "del-cli": "^7.0.0",
+    "knip": "^5.75.2",
+    "prettier": "^3.9.5",
+    "tsdown": "^0.22.9",
+    "tsx": "^4.23.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.10",
+    "xo": "^4.0.0"
+  },
+  "xo": {
+    "ignores": [
+      "dist/**",
+      "node_modules/**"
+    ],
+    "prettier": "compat",
+    "rules": {
+      "@typescript-eslint/object-curly-spacing": "off",
+      "@typescript-eslint/naming-convention": "off",
+      "@typescript-eslint/restrict-template-expressions": "off",
+      "unicorn/prevent-abbreviations": "off",
+      "unicorn/filename-case": "off",
+      "unicorn/prefer-node-protocol": "off",
+      "n/prefer-global/process": "off",
+      "no-await-in-loop": "off",
+      "@typescript-eslint/strict-boolean-expressions": "off",
+      "@typescript-eslint/no-base-to-string": "off",
+      "unicorn/no-process-exit": "off",
+      "unicorn/consistent-class-member-order": "off",
+      "import-x/no-anonymous-default-export": "off",
+      "n/hashbang": "off"
+    },
+    "semicolon": false,
+    "space": 2
+  },
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://railway-verdaccio-production.up.railway.app"
+  }
+}
