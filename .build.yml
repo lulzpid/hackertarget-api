@@ -18,7 +18,7 @@ tasks:
       cd hackertarget-api
       mise trust
       mise install
-      aube install
+      mise exec -- aube install
   - ci: |
       cd hackertarget-api
       mise run ci
